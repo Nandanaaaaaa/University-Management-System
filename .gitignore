@@ -1,0 +1,38 @@
+@'
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies
+/frontend/node_modules/
+/frontend/dist/
+/frontend/coverage/
+
+# Backend dependencies
+/backend/vendor/
+/backend/.bundle/
+
+# Rails logs and temporary files
+/backend/log/*
+!/backend/log/.keep
+/backend/tmp/*
+!/backend/tmp/.keep
+
+# Rails storage and generated assets
+/backend/storage/*
+!/backend/storage/.keep
+/backend/public/assets/
+
+# Rails encryption keys
+/backend/config/master.key
+/backend/config/credentials/*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/*
+!.vscode/extensions.json
+'@ | Set-Content -Encoding UTF8 .gitignore
