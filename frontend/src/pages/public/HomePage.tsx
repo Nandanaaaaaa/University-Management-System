@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 
 import NavigationButtons from "../../components/common/NavigationButtons";
 import LanguageSelector from "../../components/common/LanguageSelector";
+import Header from "../../components/common/Header";
 
 // Images used in the slider(sample)
 const images = [
@@ -18,6 +19,7 @@ const navigationItems = [
   { label: "Events", path: "/events" },
   { label: "Departments", path: "/departments" },
 ];
+const headerLabel = "University Campus Guide";
 
 export default function HomePage() {
   // Keeps track of the currently selected image
@@ -44,20 +46,7 @@ export default function HomePage() {
     <Stack spacing={2}>
       {/*space between image and header */}
       {/* Header */}
-      <Box
-        sx={{
-          px: 3 /*where each component of the header is placed horizontally*/,
-          py: 1.5 /*where each component of the header is placed vertically*/,
-          color: "common.white" /* text */,
-          bgcolor: "primary.dark" /* header */,
-          textAlign: "center",
-        }}
-      >
-        <Typography variant="h2" component="h1" sx={{ fontWeight: 700 }}>
-          {/* variant actually makes much difference since styling, fontWeight=>thickenss of the text(boldness) */}
-          University campus guide
-        </Typography>
-      </Box>
+      <Header label={headerLabel} />
 
       {/* Main content */}
       <Stack
