@@ -10,7 +10,6 @@ import Stack from "@mui/material/Stack";
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const navigate = useNavigate();
 
   function handleLogin() {
