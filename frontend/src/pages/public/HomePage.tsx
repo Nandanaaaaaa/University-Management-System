@@ -16,7 +16,6 @@ const images = [
 const navigationItems = [
   { label: "Announcements", path: "/announcements" },
   { label: "Campus facilities", path: "/facilities" },
-  { label: "Events", path: "/events" },
   { label: "Departments", path: "/departments" },
 ];
 const headerLabel = "University Campus Guide";
@@ -43,7 +42,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <Stack spacing={2}>
+    <Stack spacing={7}>
       {/*space between image and header */}
       {/* Header */}
       <Header label={headerLabel} />

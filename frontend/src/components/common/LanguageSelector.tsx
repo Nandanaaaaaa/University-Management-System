@@ -1,4 +1,4 @@
-import { Button, Stack } from "@mui/material";
+import { Box, Button } from "@mui/material";
 
 const languages = [
   { label: "日本語", code: "ja" },
@@ -11,21 +11,35 @@ const languages = [
 
 export default function LanguageSelector() {
   return (
-    <Stack
-      direction="column"
-      spacing={1}
+    <Box
       sx={{
-        backgroundColor: "blue.500",
-        p: 3,
-        flexWrap: "wrap",
-        color: "grey.400",
+        display: "grid",
+        gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+        gap: 1,
+        width: "100%",
+        p: 1,
+        boxSizing: "border-box",
+        bgcolor: "#d9edf5",
       }}
     >
       {languages.map((language) => (
-        <Button key={language.code} variant="contained">
+        <Button
+          key={language.code}
+          variant="contained"
+          sx={{
+            minWidth: 0,
+            height: 45,
+            fontSize: 12,
+            bgcolor: "#aaa",
+            color: "white",
+            "&:hover": {
+              bgcolor: "#888",
+            },
+          }}
+        >
           {language.label}
         </Button>
       ))}
-    </Stack>
+    </Box>
   );
 }

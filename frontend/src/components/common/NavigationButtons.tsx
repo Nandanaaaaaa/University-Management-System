@@ -13,9 +13,9 @@ type Props = {
 export default function NavigationButtons({ items }: Props) {
   return (
     <Stack
-      spacing={1}
+      spacing={3}
       sx={{
-        width: { xs: "100%", md: "350px" },
+        width: { xs: "100%", md: "500px" },
         flexShrink: 0,
       }}
     >
@@ -29,6 +29,7 @@ export default function NavigationButtons({ items }: Props) {
             width: "100%",
             height: 90,
             fontSize: 20,
+            boxShadow: 15,
           }}
         >
           {item.label}
