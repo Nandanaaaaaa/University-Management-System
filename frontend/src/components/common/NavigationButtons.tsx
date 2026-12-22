@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 type NavigationItem = {
   label: string;
   path: string;
+  image?: string;
 };
 
 type Props = {
@@ -16,6 +17,7 @@ type Props = {
   gap?: number;
   width?: string | number;
   borderRadius?: number;
+  buttonFontSize?: number;
 };
 
 export default function NavigationButtons({
@@ -28,6 +30,7 @@ export default function NavigationButtons({
   gap = 3,
   width = "500px",
   borderRadius = 4,
+  buttonFontSize = 20,
 }: Props) {
   return (
     <Box
@@ -47,12 +50,20 @@ export default function NavigationButtons({
           to={item.path}
           sx={{
             width: "100%",
+            minWidth: 0,
             height: buttonHeight,
-            fontSize: 20,
+            fontSize: buttonFontSize,
+            whiteSpace: "normal",
+            lineHeight: 1.2,
             boxShadow: 15,
             bgcolor: buttonColor,
             color: textColor,
             borderRadius,
+            ...(item.image && {
+              backgroundImage: `linear-gradient(rgba(10, 35, 75, 0.58), rgba(10, 35, 75, 0.72)), url(${item.image})`,
+              BackgroundSize: "cover",
+              backgroundPosition: "center",
+            }),
           }}
         >
           {item.label}

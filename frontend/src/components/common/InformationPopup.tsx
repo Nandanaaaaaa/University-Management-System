@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import {
   Box,
+  Button,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -15,6 +16,8 @@ export type InformationPopupProps = {
   description: string;
   closePath: string;
   onClose: () => void;
+  onEdit?: () => void;
+  onDelete?: () => void;
 };
 
 export default function InformationPopup({
@@ -24,12 +27,14 @@ export default function InformationPopup({
   description,
   closePath,
   onClose,
+  onEdit,
+  onDelete,
 }: InformationPopupProps) {
   const navigate = useNavigate();
 
   const closePopup = () => {
     onClose();
-    navigate(closePath);
+    if (closePath) navigate(closePath);
   };
 
   return (
@@ -48,13 +53,12 @@ export default function InformationPopup({
         >
           ×
         </IconButton>
-        <Box
-          component="img"
-          src={image}
-          alt={title}
-          sx={{ width: "100%", mb: 2 }}
-        />
+        {image && <Box component="img" src={image} alt={title} sx={{ width: "100%", mb: 2 }} />}
         <Typography>{description}</Typography>
+        {(onEdit || onDelete) && <Box sx={{ display: "flex", gap: 1, mt: 2 }}>
+          {onEdit && <Button onClick={onEdit}>Edit</Button>}
+          {onDelete && <Button color="error" onClick={onDelete}>Delete</Button>}
+        </Box>}
       </DialogContent>
     </Dialog>
   );

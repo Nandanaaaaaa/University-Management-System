@@ -6,6 +6,7 @@ import Announcements from "./pages/public/Announcements";
 import Departments from "./pages/public/Departments";
 import AdminLoginPage from "./pages/admin/AdminLoginPage";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import AnnouncementManagement from "./pages/admin/AnnouncementManagement";
 
 function App() {
   return (
@@ -20,6 +21,9 @@ function App() {
       {/*admin routes*/}
       <Route path="/admin" element={<AdminLoginPage />} />
       <Route path="/admin/dashboard" element={<AdminDashboard />} />
+      <Route path="/admin/announcements" element={<AnnouncementManagement />} />
+      <Route path="/admin/facilities" element={<AdminDashboard />} />
+      <Route path="/admin/departments" element={<AdminDashboard />} />
     </Routes>
   );
 }
