@@ -1,27 +1,42 @@
 import { Box, Typography } from "@mui/material";
 
-type HeaderLabel = {
+type HeaderProps = {
   label: string;
+  backgroundColor?: string;
+  textColor?: string;
+  textAlign?: "left" | "center" | "right";
+  paddingX?: number;
+  paddingY?: number;
 };
 
-export default function Header({ label }: HeaderLabel) {
+export default function Header({
+  label,
+  backgroundColor = "primary.dark",
+  textColor = "common.white",
+  textAlign = "center",
+  paddingX = 3,
+  paddingY = 1.5,
+}: HeaderProps) {
   return (
     <Box
       sx={{
-        px: 3 /*where each component of the header is placed horizontally*/,
-        py: 1.5 /*where each component of the header is placed vertically*/,
-        color: "common.white" /* text */,
-        bgcolor: "primary.dark" /* header */,
-        textAlign: "center",
-        flex: 1,
+        px: paddingX,
+        py: paddingY,
+        color: textColor,
+        bgcolor: backgroundColor,
+        textAlign,
+        width: "100%",
+        boxSizing: "border-box",
       }}
     >
       <Typography
         variant="h2"
         component="h1"
-        sx={{ fontWeight: 700, textShadow: 10 }}
+        sx={{
+          fontWeight: 700,
+          textShadow: 10,
+        }}
       >
-        {/* variant actually makes much difference since styling, fontWeight=>thickenss of the text(boldness) */}
         {label}
       </Typography>
     </Box>
