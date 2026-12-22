@@ -12,10 +12,12 @@ type InformationItem = {
 type InformationListingPageProps = {
   items: InformationItem[];
   clickable?: boolean;
+  closePath: string;
 };
 
 export default function InformationListingPage({
   items,
+  closePath,
 }: InformationListingPageProps) {
   return (
     <Box
@@ -41,6 +43,7 @@ export default function InformationListingPage({
           image={item.image}
           title={item.title}
           description={item.description}
+          closePath={closePath}
         />
       ))}
     </Box>

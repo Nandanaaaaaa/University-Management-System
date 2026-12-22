@@ -7,6 +7,7 @@ type InformationCardProps = {
   image: string;
   title: string;
   description: string;
+  closePath: string;
 };
 
 export default function InformationCard({
@@ -14,6 +15,7 @@ export default function InformationCard({
   image,
   title,
   description,
+  closePath,
 }: InformationCardProps) {
   const [open, setOpen] = useState(false);
 
@@ -50,7 +52,8 @@ export default function InformationCard({
             left: 0,
             px: 0.6,
             py: 0.5,
-            bgcolor: category === "Announcement" ? "#c00050" : "#ed9900",
+            bgcolor:
+              category === "Announcement" && "Science" ? "#c00050" : "#ed9900",
             color: "white",
             fontWeight: "bold",
             zIndex: 1,
@@ -91,6 +94,7 @@ export default function InformationCard({
           title={title}
           image={image}
           description={description}
+          closePath={closePath}
         />
       }
     </>

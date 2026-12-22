@@ -8,11 +8,12 @@ import {
   Typography,
 } from "@mui/material";
 
-type InformationPopupProps = {
+export type InformationPopupProps = {
   open: boolean;
   title: string;
   image: string;
   description: string;
+  closePath: string;
   onClose: () => void;
 };
 
@@ -21,14 +22,20 @@ export default function InformationPopup({
   title,
   image,
   description,
+  closePath,
   onClose,
 }: InformationPopupProps) {
   const navigate = useNavigate();
 
+  const closePopup = () => {
+    onClose();
+    navigate(closePath);
+  };
+
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={closePopup}
       onClick={(event) => event.stopPropagation()}
       fullWidth
       maxWidth="sm"
@@ -36,10 +43,7 @@ export default function InformationPopup({
       <DialogTitle>{title}</DialogTitle>
       <DialogContent>
         <IconButton
-          onClick={() => {
-            onClose();
-            navigate("/announcements");
-          }}
+          onClick={closePopup}
           sx={{ position: "absolute", top: 1, right: 8, fontSize: 50 }}
         >
           ×
