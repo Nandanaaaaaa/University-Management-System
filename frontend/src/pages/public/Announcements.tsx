@@ -52,7 +52,10 @@ export default function Announcements() {
       >
         {/* Announcement cards */}
         <Box sx={{ flex: 1, minWidth: 0, width: "100%", overflowY: "auto" }}>
-          <InformationListingPage items={announcementItems} clickable />
+          <InformationListingPage
+            items={announcementItems}
+            closePath="/announcements"
+          />
         </Box>
         {/* Right sidebar */}
         <Stack spacing={4} direction="column">
