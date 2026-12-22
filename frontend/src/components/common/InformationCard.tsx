@@ -53,7 +53,9 @@ export default function InformationCard({
             px: 0.6,
             py: 0.5,
             bgcolor:
-              category === "Announcement" && "Science" ? "#c00050" : "#ed9900",
+              category === "Announcement" || category === "Science"
+                ? "#c00050"
+                : "#ed9900",
             color: "white",
             fontWeight: "bold",
             zIndex: 1,

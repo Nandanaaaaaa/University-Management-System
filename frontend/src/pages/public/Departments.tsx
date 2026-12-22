@@ -16,14 +16,14 @@ const departmentItems = [
     id: 1,
     category: "Science",
     image: "/images/campus1.jpg",
-    title: '"Physics',
+    title: "Physics",
     description: "Check out our latest announcement.",
   },
   {
     id: 2,
     category: "Science",
     image: "/images/2.jpg",
-    title: '"Chemistry',
+    title: "Chemistry",
     description: "Read the latest product update.",
   },
   {
@@ -37,7 +37,7 @@ const departmentItems = [
 
 export default function Departments() {
   return (
-    <Stack spacing={5}>
+    <Stack spacing={7}>
       <Header label="Departments" />
 
       <Stack
