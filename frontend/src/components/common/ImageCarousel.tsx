@@ -25,38 +25,36 @@ export default function ImageCarousel({
   autoAdvanceInterval = 3500,
 }: ImageCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const count = images.length;
 
   useEffect(() => {
-    if ((images.length = 1 || autoAdvanceInterval <= 0)) return;
+    if (count < 2 || autoAdvanceInterval <= 0) return;
 
     const timer = setInterval(() => {
-      setCurrentIndex((index) => index + 1);
+      setCurrentIndex((index) => (index + 1) % count);
     }, autoAdvanceInterval);
 
     return () => clearInterval(timer);
-  }, [images.length, autoAdvanceInterval]);
+  }, [count, autoAdvanceInterval]);
 
-  if (images.length === 0) return null;
+  if (count === 0) return null;
 
-  const previousImage = () =>
-    setCurrentIndex((index) => (index - 1 + images.length) % images.length);
-  const nextImage = () =>
-    setCurrentIndex((index) => (index + 1) % images.length);
+  const showImage = (index: number) => setCurrentIndex(index % count);
 
   return (
     <Box sx={{ flex: 1, width: "100%", minWidth: 0, position: "relative" }}>
-      <ImageDisplay image={images[currentIndex]} alt={alt} />
+      <ImageDisplay image={images[currentIndex % count]} alt={alt} />
 
-      {images.length > 1 && (
+      {count > 1 && (
         <>
           <Button
-            onClick={previousImage}
+            onClick={() => showImage((currentIndex - 1 + count) % count)}
             sx={{ ...buttonStyles, left: 10, fontSize: 40 }}
           >
             {"<"}
           </Button>
           <Button
-            onClick={nextImage}
+            onClick={() => showImage(currentIndex + 1)}
             sx={{ ...buttonStyles, right: 10, fontSize: 30 }}
           >
             {">"}
@@ -73,7 +71,7 @@ export default function ImageCarousel({
                 key={`${image}-${index}`}
                 src={image}
                 alt={`${alt} ${index + 1}`}
-                onClick={() => setCurrentIndex(index)}
+                onClick={() => showImage(index)}
                 sx={{
                   width: 100,
                   height: 65,
