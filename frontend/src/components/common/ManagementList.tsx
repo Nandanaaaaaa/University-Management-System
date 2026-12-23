@@ -12,13 +12,13 @@ import type { ReactNode } from "react";
 type ManagementListProps = {
   title: string;
   columns: string[];
-  rows: ReactNode[][];
+  rows?: ReactNode[][];
 };
 
 export default function ManagementList({
   title,
   columns,
-  rows,
+  rows = [],
 }: ManagementListProps) {
   return (
     <Box sx={{ width: "100%", p: 3 }}>
