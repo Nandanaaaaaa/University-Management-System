@@ -8,6 +8,7 @@ import AdminLoginPage from "./pages/admin/AdminLoginPage";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AnnouncementManagement from "./pages/admin/AnnouncementManagement";
 import DepartmentManagement from "./pages/admin/DepartmentManagement";
+import Facilities from "./pages/public/Facilities";
 
 function App() {
   return (
@@ -16,7 +17,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="*" element={<p>Pages are under construction.</p>} />
       <Route path="/announcements" element={<Announcements />} />
-      <Route path="/facilities" element={<HomePage />} />
+      <Route path="/facilities" element={<Facilities />} />
       <Route path="/departments" element={<Departments />} />
 
       {/*admin routes*/}
