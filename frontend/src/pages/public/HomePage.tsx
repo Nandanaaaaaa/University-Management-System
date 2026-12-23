@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Box, Button, Stack, Typography } from "@mui/material";
-import { Link } from "react-router-dom";
+import { Box, Button, Stack } from "@mui/material";
 
 import NavigationButtons from "../../components/common/NavigationButtons";
 import LanguageSelector from "../../components/common/LanguageSelector";
