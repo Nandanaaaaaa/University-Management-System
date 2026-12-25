@@ -1,19 +1,6 @@
 import { Box } from "@mui/material";
 import InformationCard from "./InformationCard";
-
-type InformationItem = {
-  id: number;
-  category: string;
-  image: string;
-  title: string;
-  description: string;
-};
-
-type InformationListingPageProps = {
-  items: InformationItem[];
-  clickable?: boolean;
-  closePath: string;
-};
+import type { InformationListingPageProps } from "../../interfaces/common/InformationListingPage";
 
 export default function InformationListingPage({
   items,

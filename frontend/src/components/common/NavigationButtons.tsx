@@ -1,24 +1,6 @@
 import { Button, Box } from "@mui/material";
 import { Link } from "react-router-dom";
-
-type NavigationItem = {
-  label: string;
-  path: string;
-  image?: string;
-};
-
-type Props = {
-  items: NavigationItem[];
-  columns?: number;
-  rows?: number;
-  buttonColor?: string;
-  textColor?: string;
-  buttonHeight?: number;
-  gap?: number;
-  width?: string | number;
-  borderRadius?: number;
-  buttonFontSize?: number;
-};
+import type { NavigationButtonsProps } from "../../interfaces/common/NavigationButtons";
 
 export default function NavigationButtons({
   items,
@@ -31,7 +13,7 @@ export default function NavigationButtons({
   width = "500px",
   borderRadius = 4,
   buttonFontSize = 20,
-}: Props) {
+}: NavigationButtonsProps) {
   return (
     <Box
       sx={{

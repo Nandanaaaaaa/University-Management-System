@@ -1,12 +1,7 @@
 import { useEffect, useState } from "react";
 import { Box, Button, Stack } from "@mui/material";
 import ImageDisplay from "./ImageDisplay";
-
-type ImageCarouselProps = {
-  images: string[];
-  alt: string;
-  autoAdvanceInterval?: number;
-};
+import type { ImageCarouselProps } from "../../interfaces/public/ImageCarousel";
 
 const buttonStyles = {
   position: "absolute",

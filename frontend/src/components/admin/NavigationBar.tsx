@@ -1,4 +1,4 @@
-import NavigationButtons from "./NavigationButtons";
+import NavigationButtons from "../common/NavigationButtons";
 
 const navigationBarItems = [
   { label: "Dashboard", path: "/admin/dashboard" },

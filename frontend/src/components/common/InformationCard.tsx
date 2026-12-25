@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { Box, Typography } from "@mui/material";
 import InformationPopup from "./InformationPopup";
-
-type InformationCardProps = {
-  category: string;
-  image: string;
-  title: string;
-  description: string;
-  closePath: string;
-};
+import type { InformationCardProps } from "../../interfaces/common/InformationCard";
 
 export default function InformationCard({
   category,
