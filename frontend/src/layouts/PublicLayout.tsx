@@ -47,7 +47,7 @@ export default function PublicLayout({
         )}
 
         {image && <ImageDisplay image={image} alt={alt ?? ""} />}
-
+        {/*navigationItems && is for conditional rendering*/}
         <Stack spacing={4} direction={"column"}>
           {navigationItems && <NavigationButtons items={navigationItems} />}
           <LanguageSelector />
