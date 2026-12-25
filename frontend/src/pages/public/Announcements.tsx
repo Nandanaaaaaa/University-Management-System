@@ -1,9 +1,4 @@
-import { Box, Stack } from "@mui/material";
-
-import InformationListingPage from "../../components/common/InformationListingPage";
-import NavigationButtons from "../../components/common/NavigationButtons";
-import LanguageSelector from "../../components/common/LanguageSelector";
-import Header from "../../components/common/Header";
+import PublicLayout from "../../layouts/PublicLayout";
 
 const navigationItems = [
   { label: "Homepage", path: "/" },
@@ -35,34 +30,15 @@ const announcementItems = [
   },
 ];
 
+const headerLabel = "Departments";
+
 export default function Announcements() {
   return (
-    <Stack spacing={7} sx={{ width: "100%" }}>
-      {/* Header */}
-      <Header label="Campus Announcements" />
-
-      {/* Main content */}
-      <Stack
-        direction={{ xs: "column", md: "row" }}
-        spacing={2}
-        sx={{
-          px: 2,
-          alignItems: "flex-start",
-        }}
-      >
-        {/* Announcement cards */}
-        <Box sx={{ flex: 1, minWidth: 0, width: "100%", overflowY: "auto" }}>
-          <InformationListingPage
-            items={announcementItems}
-            closePath="/announcements"
-          />
-        </Box>
-        {/* Right sidebar */}
-        <Stack spacing={4} direction="column">
-          <NavigationButtons items={navigationItems} />
-          <LanguageSelector />
-        </Stack>
-      </Stack>
-    </Stack>
+    <PublicLayout
+      headerLabel={headerLabel}
+      alt="University Campus Guide"
+      listingItems={announcementItems}
+      navigationItems={navigationItems}
+    />
   );
 }

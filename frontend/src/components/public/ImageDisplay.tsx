@@ -1,9 +1,5 @@
 import { Box } from "@mui/material";
-
-type ImageDisplayProps = {
-  image: string;
-  alt: string;
-};
+import type { ImageDisplayProps } from "../../interfaces/public/ImageDisplay";
 
 export default function ImageDisplay({ image, alt }: ImageDisplayProps) {
   return (

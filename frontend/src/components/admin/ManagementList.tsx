@@ -7,13 +7,7 @@ import {
   TableCell,
   TableBody,
 } from "@mui/material";
-import type { ReactNode } from "react";
-
-type ManagementListProps = {
-  title: string;
-  columns: string[];
-  rows?: ReactNode[][];
-};
+import type { ManagementListProps } from "../../interfaces/admin/ManagementList";
 
 export default function ManagementList({
   title,
@@ -48,7 +42,9 @@ export default function ManagementList({
         <TableBody>
           {rows.map((row, index) => (
             <TableRow key={index}>
-              {row.map((value, cellIndex) => <TableCell key={cellIndex}>{value}</TableCell>)}
+              {row.map((value, cellIndex) => (
+                <TableCell key={cellIndex}>{value}</TableCell>
+              ))}
             </TableRow>
           ))}
         </TableBody>

@@ -1,8 +1,7 @@
 import Stack from "@mui/material/Stack";
 
-import Header from "../../../src/components/common/Header.tsx";
 import NavigationButtons from "../../components/common/NavigationButtons";
-import NavigationBar from "../../components/common/NavigationBar.tsx";
+import AdminLayout from "../../layouts/AdminLayout";
 
 const dashboardItems = [
   { label: "Announcement management", path: "/admin/announcements" },
@@ -13,24 +12,19 @@ const dashboardItems = [
 
 export default function AdminDashboard() {
   return (
-    <Stack spacing={20}>
-      <Stack>
-        <Header
-          label="Admin Dashboard"
-          backgroundColor="white"
-          textColor="#123b91"
-        />
-        <NavigationBar />
-      </Stack>
-      <Stack sx={{ alignItems: "center" }}>
-        <NavigationButtons
+    <AdminLayout
+      headerLabel="Admin Dashboard"
+      main={
+        <Stack sx={{ alignItems: "center" }}>
+          <NavigationButtons
           items={dashboardItems}
           columns={2}
           width="1200px"
           gap={7}
           buttonHeight={120}
-        />
-      </Stack>
-    </Stack>
+          />
+        </Stack>
+      }
+    />
   );
 }

@@ -1,27 +1,15 @@
 import { Box, Typography } from "@mui/material";
-
-type HeaderProps = {
-  label: string;
-  backgroundColor?: string;
-  textColor?: string;
-  textAlign?: "left" | "center" | "right";
-  paddingX?: number;
-  paddingY?: number;
-};
+import type { HeaderProps } from "../../interfaces/common/Header";
 
 export default function Header({
   label,
   backgroundColor = "primary.dark",
   textColor = "common.white",
   textAlign = "center",
-  paddingX = 3,
-  paddingY = 1.5,
 }: HeaderProps) {
   return (
     <Box
       sx={{
-        px: paddingX,
-        py: paddingY,
         color: textColor,
         bgcolor: backgroundColor,
         textAlign,

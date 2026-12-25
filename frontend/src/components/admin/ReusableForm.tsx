@@ -9,23 +9,10 @@ import {
   Stack,
   TextField,
 } from "@mui/material";
+
+import type { Entry, ReusableFormProps } from "../../interfaces/admin/ReusableForm";
 import ManagementList from "./ManagementList";
-import InformationPopup from "./InformationPopup";
-
-export type FormField = {
-  name: string;
-  label: string;
-  type?: "text" | "date" | "email" | "number";
-  multiline?: boolean;
-  required?: boolean;
-};
-
-type Entry = { id: number; values: Record<string, string>; image: string };
-type ReusableFormProps = {
-  title: string;
-  fields: FormField[];
-  imageField?: boolean;
-};
+import InformationPopup from "../common/InformationPopup";
 
 export default function ReusableForm({
   title,
@@ -43,12 +30,14 @@ export default function ReusableForm({
     setPreview("");
     setOpen(true);
   };
+
   const startEdit = (entry: Entry) => {
     setSelected(null);
     setEditing(entry);
     setPreview(entry.image);
     setOpen(true);
   };
+
   const closeForm = () => {
     setOpen(false);
     setEditing(null);
@@ -62,7 +51,7 @@ export default function ReusableForm({
       fields.map((field) => [field.name, String(data.get(field.name) ?? "")]),
     );
     const file = data.get("image");
-    const entry = {
+    const entry: Entry = {
       id: editing?.id ?? Date.now(),
       values,
       image:
@@ -70,6 +59,7 @@ export default function ReusableForm({
           ? URL.createObjectURL(file)
           : (editing?.image ?? ""),
     };
+
     setItems((current) =>
       editing
         ? current.map((item) => (item.id === editing.id ? entry : item))
@@ -83,12 +73,16 @@ export default function ReusableForm({
     setSelected(null);
   };
 
+  // Prepare table rows
   const rows: ReactNode[][] = items.map((item) => [
     item.id,
+
     <Button key="title" onClick={() => setSelected(item)}>
       {item.values[fields[0]?.name] || "View"}
     </Button>,
+
     ...fields.slice(1).map((field) => item.values[field.name]),
+
     ...(imageField
       ? [
           item.image ? (
@@ -103,6 +97,7 @@ export default function ReusableForm({
           ),
         ]
       : []),
+
     <Stack key="actions" direction="row" spacing={1}>
       <Button onClick={() => startEdit(item)}>Edit</Button>
       <Button color="error" onClick={() => remove(item.id)}>
@@ -114,24 +109,16 @@ export default function ReusableForm({
   return (
     <Stack spacing={2}>
       <Box
-        sx={{
-          width: "80%",
-          height: "50vh",
-          bgcolor: "grey.200",
-          alignSelf: "center",
-        }}
+        sx={{ width: "80%", alignSelf: "center", backgroundColor: "#eeeeee" }}
       >
         <Button
           variant="contained"
           onClick={startAdd}
-          sx={{
-            aposition: "absolute", // 2. Takes the button out of normal flow
-            top: 30, // 8px from the top edge (use 0 for flush against the edge)
-            left: 700,
-          }}
+          sx={{ position: "absolute", top: 220, right: 250 }}
         >
           Add+
         </Button>
+
         <ManagementList
           title={title}
           columns={[
@@ -142,6 +129,7 @@ export default function ReusableForm({
           ]}
           rows={rows}
         />
+
         <Dialog
           key={editing?.id ?? "new"}
           open={open}
@@ -153,6 +141,7 @@ export default function ReusableForm({
             <DialogTitle>
               {editing ? `Edit ${title}` : `New ${title}`}
             </DialogTitle>
+
             <DialogContent>
               <Stack spacing={2} sx={{ pt: 1 }}>
                 {fields.map((field) => (
@@ -165,14 +154,10 @@ export default function ReusableForm({
                     required={field.required}
                     multiline={field.multiline}
                     minRows={field.multiline ? 3 : undefined}
-                    slotProps={
-                      field.type === "date"
-                        ? { inputLabel: { shrink: true } }
-                        : undefined
-                    }
                     fullWidth
                   />
                 ))}
+
                 {imageField && (
                   <Button
                     component="label"
@@ -187,21 +172,29 @@ export default function ReusableForm({
                       accept="image/*"
                       onChange={(event) => {
                         const file = event.target.files?.[0];
-                        if (file) setPreview(URL.createObjectURL(file));
+                        if (file) {
+                          setPreview(URL.createObjectURL(file));
+                        }
                       }}
                     />
                   </Button>
                 )}
+
                 {preview && (
                   <Box
                     component="img"
                     src={preview}
                     alt="Image preview"
-                    sx={{ width: "100%", maxHeight: 220, objectFit: "contain" }}
+                    sx={{
+                      width: "100%",
+                      maxHeight: 220,
+                      objectFit: "contain",
+                    }}
                   />
                 )}
               </Stack>
             </DialogContent>
+
             <DialogActions>
               <Button onClick={closeForm}>Cancel</Button>
               <Button type="submit" variant="contained">
@@ -210,6 +203,7 @@ export default function ReusableForm({
             </DialogActions>
           </form>
         </Dialog>
+
         {selected && (
           <InformationPopup
             open
